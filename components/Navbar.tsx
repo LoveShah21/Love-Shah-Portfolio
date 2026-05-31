@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LimelightNav, NavItem } from "@/components/ui/limelight-nav";
-import { Home, User, Code2, Briefcase, FolderGit2, Mail } from "lucide-react";
+import { Home, User, Code2, Briefcase, FolderGit2, Mail, Terminal } from "lucide-react";
 
 export default function Navbar() {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -44,6 +44,12 @@ export default function Navbar() {
             icon: <FolderGit2 />,
             label: 'Projects',
             onClick: () => scrollToSection('projects')
+        },
+        {
+            id: 'playground',
+            icon: <Terminal />,
+            label: 'Playground',
+            onClick: () => scrollToSection('playground')
         },
         {
             id: 'contact',

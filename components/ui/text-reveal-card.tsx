@@ -148,6 +148,15 @@ export const TextRevealCardDescription = ({
 };
 
 const Stars = () => {
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    if (!mounted) {
+        return <div className="absolute inset-0" />;
+    }
+
     const randomMove = () => Math.random() * 4 - 2;
     const randomOpacity = () => Math.random();
     const random = () => Math.random();

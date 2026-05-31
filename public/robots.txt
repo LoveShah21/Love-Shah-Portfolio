@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loveshah.vercel.app/sitemap.xml

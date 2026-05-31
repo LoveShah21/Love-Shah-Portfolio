@@ -1,0 +1,34 @@
+name: SDE Portfolio CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify-build:
+    name: Verify Code Integrity & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install System Dependencies
+        run: npm ci
+
+      - name: Execute Native Unit Tests
+        run: npm test
+
+      - name: Audit Syntax Linter Errors
+        run: npm run lint
+
+      - name: Execute Next.js Production Build
+        run: npm run build
