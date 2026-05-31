@@ -1,13 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { PROFILE } from "@/lib/data";
 import {
     TextRevealCard,
     TextRevealCardDescription,
     TextRevealCardTitle,
 } from "@/components/ui/text-reveal-card";
-import { FileDown, ShieldAlert, Cpu, Database, Server } from "lucide-react";
+import { FileDown, Cpu, Database, Server } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function About() {
@@ -44,7 +42,7 @@ export default function About() {
                     {/* Left: Engineering Core Principles (Terminal Style Card) */}
                     <div className="lg:col-span-5 bg-zinc-950/80 border border-zinc-800 rounded-3xl p-8 backdrop-blur-md shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-blue-500 to-indigo-500 opacity-50 group-hover:opacity-100 transition-opacity" />
-                        
+
                         <div className="flex gap-1.5 mb-6">
                             <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
                             <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
@@ -87,7 +85,7 @@ export default function About() {
                             I am a software engineer specializing in scalable, cloud-ready systems with a strong focus on backend architecture and performance. Currently pursuing an advanced IT degree, my background bridges <span className="text-white font-semibold">low-level systems systems programming</span> (C/C++, threads, processes) and <span className="text-white font-semibold">production-grade full-stack web development</span>.
                         </p>
                         <p>
-                            My core expertise lies in designing clean, reliable API contracts and optimizing complex business workflows into maintainable microservices using <span className="text-blue-400">Node.js/TypeScript</span> and <span className="text-blue-400">Python</span>. I've engineered real-world platforms across wholesale commerce, rental management, and AI-driven Q&A systems.
+                            My core expertise lies in designing clean, reliable API contracts and optimizing complex business workflows into maintainable microservices using <span className="text-blue-400">Node.js/TypeScript</span> and <span className="text-blue-400">Python</span>. {"I've"} engineered real-world platforms across wholesale commerce, rental management, and AI-driven Q&A systems.
                         </p>
                         <p>
                             From containers (<span className="text-white font-medium">Docker</span>) and memory layers (<span className="text-white font-medium">Redis</span>) to scalable infrastructure (<span className="text-white font-medium">AWS</span>), my focus remains on long-term system stability—building resilient software engineered to sustain real-world load.
@@ -100,7 +98,7 @@ export default function About() {
                     <div className="w-full max-w-2xl bg-zinc-950/40 rounded-3xl border border-zinc-900 p-1 flex justify-center">
                         <TextRevealCard
                             text="You know the problem"
-                            revealText="I implement the solution"
+                            revealText="I have the solution"
                             className="bg-black border-transparent text-center"
                         >
                             <TextRevealCardTitle className="text-white font-bold tracking-tight">

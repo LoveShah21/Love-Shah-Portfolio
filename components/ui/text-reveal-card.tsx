@@ -16,21 +16,21 @@ export const TextRevealCard = ({
     className?: string;
 }) => {
     const [widthPercentage, setWidthPercentage] = useState(0);
-    const cardRef = useRef<HTMLDivElement | any>(null);
+    const cardRef = useRef<HTMLDivElement | null>(null);
     const [left, setLeft] = useState(0);
     const [localWidth, setLocalWidth] = useState(0);
     const [isMouseOver, setIsMouseOver] = useState(false);
 
     useEffect(() => {
         if (cardRef.current) {
-            const { left, width: localWidth } =
+            const { left: leftVal, width: widthVal } =
                 cardRef.current.getBoundingClientRect();
-            setLeft(left);
-            setLocalWidth(localWidth);
+            setLeft(leftVal);
+            setLocalWidth(widthVal);
         }
     }, []);
 
-    function mouseMoveHandler(event: any) {
+    function mouseMoveHandler(event: React.MouseEvent<HTMLDivElement>) {
         event.preventDefault();
 
         const { clientX } = event;
@@ -147,39 +147,66 @@ export const TextRevealCardDescription = ({
     );
 };
 
+interface StarProps {
+    top: string;
+    left: string;
+    animateTop: string;
+    animateLeft: string;
+    opacity: number;
+    duration: number;
+}
+
 const Stars = () => {
-    const [mounted, setMounted] = useState(false);
+    const [stars, setStars] = useState<StarProps[]>([]);
+
     useEffect(() => {
-        setMounted(true);
+        const timer = setTimeout(() => {
+            const generatedStars = Array.from({ length: 80 }, () => {
+                const topVal = Math.random() * 100;
+                const leftVal = Math.random() * 100;
+                const moveTop = Math.random() * 4 - 2;
+                const moveLeft = Math.random() * 4 - 2;
+                const opacity = Math.random();
+                const duration = Math.random() * 10 + 20;
+
+                return {
+                    top: `${topVal}%`,
+                    left: `${leftVal}%`,
+                    animateTop: `calc(${topVal}% + ${moveTop}px)`,
+                    animateLeft: `calc(${leftVal}% + ${moveLeft}px)`,
+                    opacity,
+                    duration,
+                };
+            });
+            setStars(generatedStars);
+        }, 50);
+        return () => clearTimeout(timer);
     }, []);
 
-    if (!mounted) {
+    if (stars.length === 0) {
         return <div className="absolute inset-0" />;
     }
 
-    const randomMove = () => Math.random() * 4 - 2;
-    const randomOpacity = () => Math.random();
-    const random = () => Math.random();
     return (
         <div className="absolute inset-0">
-            {[...Array(80)].map((_, i) => (
+            {stars.map((star, i) => (
                 <motion.span
                     key={`star-${i}`}
                     animate={{
-                        top: `calc(${random() * 100}% + ${randomMove()}px)`,
-                        left: `calc(${random() * 100}% + ${randomMove()}px)`,
-                        opacity: randomOpacity(),
+                        top: star.animateTop,
+                        left: star.animateLeft,
+                        opacity: star.opacity,
                         scale: [1, 1.2, 0],
                     }}
                     transition={{
-                        duration: random() * 10 + 20,
+                        duration: star.duration,
                         repeat: Infinity,
                         ease: "linear",
                     }}
                     style={{
                         position: "absolute",
-                        top: `${random() * 100}%`,
-                        left: `${random() * 100}%`,
+                        top: star.top,
+                        left: star.left,
                         width: `2px`,
                         height: `2px`,
                         backgroundColor: "white",

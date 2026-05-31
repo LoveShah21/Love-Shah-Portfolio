@@ -86,10 +86,10 @@ export default function Footer() {
                                 </span>
                             </div>
                             <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-4">
-                                Let's Build Something
+                                Let&apos;s Build Something
                             </h2>
                             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-sm">
-                                Have an SDE role, backend system needs, or a complex software feature you'd like to collaborate on? Drop a message!
+                                Have an SDE role, backend system needs, or a complex software feature you&apos;d like to collaborate on? Drop a message!
                             </p>
                         </div>
 

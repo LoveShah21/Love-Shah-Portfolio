@@ -1,3 +1,4 @@
+/* eslint-disable */
 const assert = require("node:assert");
 
 console.log("🚀 Starting Lightweight Native Test Suite...");

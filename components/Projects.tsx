@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PROJECTS, ProjectInfo } from "@/lib/data";
+import { PROJECTS } from "@/lib/data";
 import { ExternalLink, Github, Code, Trophy, Cpu, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ export default function Projects() {
 
                 {/* Featured Projects (Case Studies) */}
                 <div className="space-y-20 mb-24">
-                    {featuredProjects.map((project, index) => (
+                    {featuredProjects.map((project) => (
                         <motion.div
                             key={project.slug}
                             initial={{ opacity: 0, y: 40 }}

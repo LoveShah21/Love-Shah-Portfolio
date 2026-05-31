@@ -36,7 +36,7 @@ export function FloatingPaths({ position }: { position: number }) {
                             pathOffset: [0, 1, 0],
                         }}
                         transition={{
-                            duration: 20 + Math.random() * 10,
+                            duration: 20 + ((path.id * 7) % 11),
                             repeat: Number.POSITIVE_INFINITY,
                             ease: "linear",
                         }}

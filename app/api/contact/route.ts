@@ -154,8 +154,8 @@ export async function POST(request: Request) {
             }
         );
 
-    } catch (error: any) {
-        console.error("Contact SMTP API routing error:", error);
+    } catch (error) {
+        console.error("Contact SMTP API routing error:", error instanceof Error ? error.message : error);
         return NextResponse.json(
             { error: "An internal server error occurred while sending your message." },
             { status: 500 }

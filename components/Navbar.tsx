@@ -1,20 +1,20 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { LimelightNav, NavItem } from "@/components/ui/limelight-nav";
 import { Home, User, Code2, Briefcase, FolderGit2, Mail, Terminal } from "lucide-react";
 
 export default function Navbar() {
     const [activeIndex, setActiveIndex] = useState(0);
 
-    const scrollToSection = (id: string) => {
+    const scrollToSection = useCallback((id: string) => {
         const element = document.getElementById(id);
         if (element) {
             element.scrollIntoView({ behavior: "smooth" });
         }
-    };
+    }, []);
 
-    const navItems: NavItem[] = [
+    const navItems: NavItem[] = useMemo(() => [
         {
             id: 'home',
             icon: <Home />,
@@ -57,7 +57,7 @@ export default function Navbar() {
             label: 'Contact',
             onClick: () => scrollToSection('contact')
         },
-    ];
+    ], [scrollToSection]);
 
     useEffect(() => {
         const observerOptions = {
@@ -87,7 +87,7 @@ export default function Navbar() {
         });
 
         return () => observer.disconnect();
-    }, []);
+    }, [navItems]);
 
     return (
         <div className="fixed top-6 left-0 right-0 z-50 flex justify-center pointer-events-none">

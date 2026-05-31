@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { SparklesIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -265,19 +265,19 @@ const SkillsArchitecture = ({
                 <div className="relative z-10 flex h-[200px] w-full items-center justify-center overflow-hidden rounded-xl border border-black bg-black/80 backdrop-blur-md shadow-2xl">
                     {/* Dynamic Floating Skills */}
                     <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 p-6">
-                        {allSkills.map((skill, index) => (
+                        {allSkills.map((skill) => (
                             <motion.div
                                 key={skill}
                                 className="rounded-full bg-[#18181B] px-3 py-1 border border-zinc-800 text-[10px] font-medium text-white shadow-sm"
                                 animate={{
                                     y: [0, -5, 0],
-                                    x: [0, Math.random() * 4 - 2, 0]
+                                    x: [0, (skill.charCodeAt(0) % 5) - 2, 0]
                                 }}
                                 transition={{
-                                    duration: 3 + Math.random() * 2,
+                                    duration: 3 + (skill.length % 3),
                                     repeat: Infinity,
                                     ease: "easeInOut",
-                                    delay: Math.random() * 2
+                                    delay: (skill.charCodeAt(skill.length - 1) % 4) * 0.5
                                 }}
                             >
                                 {skill}

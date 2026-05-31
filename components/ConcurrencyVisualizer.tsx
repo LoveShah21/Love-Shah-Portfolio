@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, RotateCcw, Shield, ShieldAlert, Cpu, AlertTriangle, HelpCircle, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,22 +34,66 @@ export default function ConcurrencyVisualizer() {
     const workersRef = useRef<Worker[]>([]);
     const tasksRef = useRef<Task[]>([]);
 
-    const colors = [
+    const colors = React.useMemo(() => [
         "border-blue-500 text-blue-400",
         "border-purple-500 text-purple-400",
         "border-emerald-500 text-emerald-400",
         "border-amber-500 text-amber-400",
         "border-pink-500 text-pink-400",
         "border-cyan-500 text-cyan-400"
-    ];
+    ], []);
+
+    const addLog = useCallback((msg: string) => {
+        setLogs(prev => [msg, ...prev.slice(0, 14)]);
+    }, []);
+
+    const allocateTask = useCallback((workerId: number, taskId: number) => {
+        // Set task status to processing
+        setTasks(prev => {
+            const updated = prev.map((t): Task => t.id === taskId ? { ...t, status: "processing", processedBy: workerId } : t);
+            tasksRef.current = updated;
+            return updated;
+        });
+
+        // Set worker status to working
+        setWorkers(prev => {
+            const updated = prev.map((w): Worker => w.id === workerId ? { ...w, status: "working", currentTaskId: taskId } : w);
+            workersRef.current = updated;
+            return updated;
+        });
+
+        addLog(`[Thread-${workerId}] Mutex Lock Acquired. Processing Task #${taskId}...`);
+
+        // Task processing delay
+        setTimeout(() => {
+            // Free the thread and task
+            setTasks(prev => {
+                const target = prev.find(t => t.id === taskId);
+                if (target && target.status === "error") return prev; // Keep error visually
+
+                const updated = prev.map((t): Task => t.id === taskId ? { ...t, status: "completed" } : t);
+                tasksRef.current = updated;
+                return updated;
+            });
+
+            setWorkers(prev => {
+                const updated = prev.map((w): Worker => w.id === workerId ? { ...w, status: "idle", currentTaskId: undefined } : w);
+                workersRef.current = updated;
+                return updated;
+            });
+
+            setCompletedCount(prev => prev + 1);
+            addLog(`[Thread-${workerId}] Task #${taskId} completed. Mutex Lock Released.`);
+        }, delay);
+    }, [addLog, delay]);
 
     // Initialize tasks and workers
-    const handleReset = () => {
+    const handleReset = useCallback(() => {
         setIsRunning(false);
         taskCounter.current = 0;
         
         // Initial queue of tasks
-        const initialTasks: Task[] = Array.from({ length: 6 }, (_, i) => {
+        const initialTasks: Task[] = Array.from({ length: 6 }, () => {
             taskCounter.current += 1;
             return {
                 id: taskCounter.current,
@@ -73,12 +117,15 @@ export default function ConcurrencyVisualizer() {
 
         workersRef.current = initialWorkers;
         tasksRef.current = initialTasks;
-    };
+    }, [workerCount, useLock, colors]);
 
     // Run once on load and whenever workerCount changes
     useEffect(() => {
-        handleReset();
-    }, [workerCount]);
+        const timer = setTimeout(() => {
+            handleReset();
+        }, 0);
+        return () => clearTimeout(timer);
+    }, [workerCount, handleReset]);
 
     // Handle simulation ticks
     useEffect(() => {
@@ -161,51 +208,7 @@ export default function ConcurrencyVisualizer() {
             clearInterval(taskInterval);
             clearInterval(workerInterval);
         };
-    }, [isRunning, useLock, delay]);
-
-    const allocateTask = (workerId: number, taskId: number) => {
-        // Set task status to processing
-        setTasks(prev => {
-            const updated = prev.map((t): Task => t.id === taskId ? { ...t, status: "processing", processedBy: workerId } : t);
-            tasksRef.current = updated;
-            return updated;
-        });
-
-        // Set worker status to working
-        setWorkers(prev => {
-            const updated = prev.map((w): Worker => w.id === workerId ? { ...w, status: "working", currentTaskId: taskId } : w);
-            workersRef.current = updated;
-            return updated;
-        });
-
-        addLog(`[Thread-${workerId}] Mutex Lock Acquired. Processing Task #${taskId}...`);
-
-        // Task processing delay
-        setTimeout(() => {
-            // Free the thread and task
-            setTasks(prev => {
-                const target = prev.find(t => t.id === taskId);
-                if (target && target.status === "error") return prev; // Keep error visually
-
-                const updated = prev.map((t): Task => t.id === taskId ? { ...t, status: "completed" } : t);
-                tasksRef.current = updated;
-                return updated;
-            });
-
-            setWorkers(prev => {
-                const updated = prev.map((w): Worker => w.id === workerId ? { ...w, status: "idle", currentTaskId: undefined } : w);
-                workersRef.current = updated;
-                return updated;
-            });
-
-            setCompletedCount(prev => prev + 1);
-            addLog(`[Thread-${workerId}] Task #${taskId} completed. Mutex Lock Released.`);
-        }, delay);
-    };
-
-    const addLog = (msg: string) => {
-        setLogs(prev => [msg, ...prev.slice(0, 14)]);
-    };
+    }, [isRunning, useLock, addLog, allocateTask]);
 
     return (
         <section className="bg-black text-white py-24 px-4 border-t border-zinc-900 relative">

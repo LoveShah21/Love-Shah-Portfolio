@@ -6,11 +6,17 @@ import { usePathname, useSearchParams } from "next/navigation";
 // Type definition for telemetry event parameters
 export interface TelemetryEvent {
     name: string;
-    properties?: Record<string, any>;
+    properties?: Record<string, unknown>;
+}
+
+interface CustomWindow extends Window {
+    posthog?: {
+        capture: (event: string, properties?: Record<string, unknown>) => void;
+    };
 }
 
 // Track a custom telemetry event
-export function trackEvent(name: string, properties?: Record<string, any>) {
+export function trackEvent(name: string, properties?: Record<string, unknown>) {
     // Respect user privacy settings via standard navigator.doNotTrack check
     if (typeof navigator !== "undefined" && navigator.doNotTrack === "1") {
         return;
@@ -23,9 +29,10 @@ export function trackEvent(name: string, properties?: Record<string, any>) {
 
     // Production PostHog or Plausible integration hooks
     const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-    if (posthogKey && typeof window !== "undefined" && (window as any).posthog) {
+    const posthog = typeof window !== "undefined" ? (window as CustomWindow).posthog : undefined;
+    if (posthogKey && posthog) {
         try {
-            (window as any).posthog.capture(name, properties);
+            posthog.capture(name, properties);
         } catch (e) {
             console.error("Telemetry error capturing event:", e);
         }
@@ -47,9 +54,10 @@ export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
 
         // Production PostHog pageview capture hook
         const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-        if (posthogKey && typeof window !== "undefined" && (window as any).posthog) {
+        const posthog = typeof window !== "undefined" ? (window as CustomWindow).posthog : undefined;
+        if (posthogKey && posthog) {
             try {
-                (window as any).posthog.capture("$pageview", { $current_url: url });
+                posthog.capture("$pageview", { $current_url: url });
             } catch (e) {
                 console.error("Telemetry error capturing page view:", e);
             }

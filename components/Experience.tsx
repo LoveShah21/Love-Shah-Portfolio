@@ -2,11 +2,23 @@
 
 import { motion } from "framer-motion";
 import { EXPERIENCE } from "@/lib/data";
-import { Briefcase, Calendar, Building, Sparkles } from "lucide-react";
+import { Briefcase, Calendar, Sparkles } from "lucide-react";
+
+interface ExperienceItem {
+    company: string;
+    role: string;
+    period: string;
+    bullets: string[];
+}
+
+interface BadgeStyle {
+    text: string;
+    bg: string;
+}
 
 export default function Experience() {
     // Custom CSS badging based on company
-    const getBadgeStyle = (company: string) => {
+    const getBadgeStyle = (company: string): BadgeStyle => {
         switch (company.toLowerCase()) {
             case "aqua overseas":
                 return {
@@ -98,8 +110,8 @@ function TimelineDate({
     badge,
     alignment,
 }: {
-    exp: any;
-    badge: any;
+    exp: ExperienceItem;
+    badge: BadgeStyle;
     alignment: "left" | "right";
 }) {
     return (
@@ -126,7 +138,7 @@ function TimelineDate({
 }
 
 // Sub-component for Detailed Experience Card
-function ExperienceCard({ exp, badge }: { exp: any; badge: any }) {
+function ExperienceCard({ exp, badge }: { exp: ExperienceItem; badge: BadgeStyle }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 30 }}
