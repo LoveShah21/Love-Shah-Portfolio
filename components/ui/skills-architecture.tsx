@@ -28,14 +28,10 @@ const SkillsArchitecture = ({
         third: "ML / AI",
         fourth: "Cloud",
     },
-    title = "Full Stack Engineering Core",
+    title = "Systems Engineering Core",
     lightColor = "#3B82F6",
 }: SkillsArchitectureProps) => {
-    // Flatten skills for display
-    const allSkills = [...SKILLS.languages, ...SKILLS.frontend, ...SKILLS.backend];
-    // We'll take a subset or all, depending on space. Let's try to fit them.
-    // To make them "float", we can assign random positions or just grid them with floating animation.
-    // Given the container size, a cloud layout might be best.
+    const allSkills = SKILLS.groups.flatMap((group) => group.items);
 
     return (
         <div

@@ -38,10 +38,13 @@ export interface ProjectInfo {
     performanceNumbers?: string[];
 }
 
+export interface SkillGroup {
+    title: string;
+    items: string[];
+}
+
 export interface SkillsInfo {
-    languages: string[];
-    frontend: string[];
-    backend: string[];
+    groups: SkillGroup[];
 }
 
 export const PROFILE: ProfileInfo = {
@@ -103,8 +106,8 @@ export const PROJECTS: ProjectInfo[] = [
             "Engineered real-time location-based tracking services utilizing Redis caching for geospatial searches and instantaneous updates."
         ],
         architectureDescription: "Built with Next.js App Router, Node.js backend services, Redis cache cluster, and Docker container orchestration.",
-        github: "https://github.com/LoveShah21/Leazo",
-        live: "https://leazo.vercel.app",
+        github: "https://github.com/LoveShah21/Leazo-rental-platform",
+        live: "",
         challenges: "Handling high-concurrency race conditions during checkout booking slots, leading to potential duplicate bookings under load.",
         solution: "Implemented a Redis-based distributed locking mechanism to temporarily reserve inventory slots during checkout, backed by a persistent MongoDB session transaction.",
         performanceNumbers: [
@@ -126,8 +129,8 @@ export const PROJECTS: ProjectInfo[] = [
             "Optimized complex nested SQL/NoSQL comment-tree queries by introducing indexing strategies and pagination protocols."
         ],
         architectureDescription: "Built using React (SPA), Express.js backend framework, MongoDB document store, and real-time Socket.io connections.",
-        github: "https://github.com/LoveShah21/bitAstra-StackIT",
-        live: "https://stackit-qa.vercel.app",
+        github: "https://github.com/sneh1604/bitAstra_StackIT",
+        live: "",
         challenges: "Efficiently querying and rendering deeply nested hierarchical comment threads without causing database bottlenecks or frontend DOM degradation.",
         solution: "Designed a pre-aggregated tree schema in MongoDB utilizing path-materialization indexing, and rendered them using recursive dynamic React components.",
         performanceNumbers: [
@@ -173,7 +176,7 @@ export const PROJECTS: ProjectInfo[] = [
         ],
         architectureDescription: "Built on JavaScript, Node.js, Express.js backend service, React frontend dashboard, and MongoDB database storage.",
         github: "https://github.com/LoveShah21/SRRSS",
-        live: "https://srrss-recruitment.vercel.app",
+        live: "https://srrss.codes",
         challenges: "Parsing and analyzing unstructured PDF resume formats with diverse layout grids into high-fidelity JSON profiles.",
         solution: "Utilized js-parser libraries to extract raw textual streams, then designed regex matching rules and custom semantic analyzers to extract skills and achievements.",
         performanceNumbers: [
@@ -239,7 +242,58 @@ export const PROJECTS: ProjectInfo[] = [
 ];
 
 export const SKILLS: SkillsInfo = {
-    languages: ["C++", "Python", "Java", "JavaScript", "TypeScript", "SQL"],
-    frontend: ["React", "Next.js", "Tailwind CSS", "Framer Motion", "Three.js"],
-    backend: ["Node.js", "Express", "Docker", "AWS", "MongoDB", "Redis", "Spring Boot", "PostgreSQL"],
+    groups: [
+        {
+            title: "Languages",
+            items: ["C++", "Python", "Java", "JavaScript (ES6+)", "TypeScript", "SQL", "Shell"],
+        },
+        {
+            title: "Frontend",
+            items: ["React", "Next.js", "Tailwind CSS", "Radix UI", "Framer Motion", "Bootstrap", "Three.js", "Leaflet", "Mapbox GL", "Recharts"],
+        },
+        {
+            title: "Backend",
+            items: ["Node.js", "Express.js", "FastAPI", "Socket.IO", "BullMQ", "RESTful APIs", "Flask"],
+        },
+        {
+            title: "Mobile",
+            items: ["React Native (Expo)", "AsyncStorage", "Firebase Cloud Messaging (FCM)"],
+        },
+        {
+            title: "Databases",
+            items: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Firebase", "Oracle"],
+        },
+        {
+            title: "DevOps & CI/CD",
+            items: ["Docker", "Docker Compose", "GitHub Actions", "Render", "Vercel", "Railway", "Hugging Face Spaces"],
+        },
+        {
+            title: "Cloud & Integrations",
+            items: ["Cloudinary", "Razorpay", "Cashfree", "Stripe", "Delhivery", "SMTP (Nodemailer)", "AWS S3", "Cloudflare R2"],
+        },
+        {
+            title: "Security",
+            items: ["JWT Authentication", "RBAC", "Rate Limiting", "Zod Validation", "Helmet", "bcrypt", "Outbox Pattern"],
+        },
+        {
+            title: "Observability",
+            items: ["OpenTelemetry", "Prometheus", "Jaeger", "MLflow", "Pino", "Winston"],
+        },
+        {
+            title: "Testing",
+            items: ["Jest", "Supertest", "Pytest", "Vitest"],
+        },
+        {
+            title: "Tools & Platforms",
+            items: ["Git", "Postman", "VS Code", "Linux Shell", "Figma", "Tableau", "Excel", "Draw.io"],
+        },
+        {
+            title: "Coursework",
+            items: ["Data Structures & Algorithms", "Operating Systems", "DBMS", "Computer Networks", "Software Engineering"],
+        },
+        {
+            title: "Areas of Interest",
+            items: ["Full Stack Development", "System Design", "AI/ML Engineering", "Distributed Systems", "Cloud Computing"],
+        },
+    ],
 };
